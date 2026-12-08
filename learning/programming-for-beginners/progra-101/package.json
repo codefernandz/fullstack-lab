@@ -1,0 +1,8 @@
+{
+  "name": "program-101",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch index.ts",
+    "start": "tsx index.ts"
+  }
+}
