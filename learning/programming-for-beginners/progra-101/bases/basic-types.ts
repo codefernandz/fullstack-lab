@@ -1,5 +1,5 @@
 // ==========================================================================================================
-// 📋 Ejemplo de Uso: Tipos de Datos Primitivos en TypeScript (String, Number y Boolean)
+// Tipos de Datos Primitivos en TypeScript (String, Number y Boolean)
 // ==========================================================================================================
 // [1] Declara cadenas de texto (string) y realiza concatenación mediante Template Literals
 // [2] Ejecuta operaciones aritméticas básicas utilizando variables numéricas tipadas

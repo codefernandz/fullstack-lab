@@ -1,5 +1,5 @@
 // ==========================================================================================================
-// 📋 Ejemplo de Uso: Ciclos Repetitivos en TypeScript (while y do-while)
+// Ciclos Repetitivos en TypeScript (while y do-while)
 // ==========================================================================================================
 // [1] Ejecuta un ciclo 'while' (evalúa la condición ANTES de entrar) para simular consumo de batería
 // [2] Encapsula el ciclo 'while' en una función pura con validación para evitar bucles infinitos

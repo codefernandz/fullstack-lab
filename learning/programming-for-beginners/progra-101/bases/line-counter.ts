@@ -1,5 +1,5 @@
 // ==========================================================================================================
-// 📋 Ejemplo de Uso: Control de Flujo e Incremento de Líneas en TypeScript
+// Control de Flujo e Incremento de Líneas en TypeScript
 // ==========================================================================================================
 // [1] Define una función con estado externo para imprimir e incrementar un contador global
 // [2] Implementa una función pura con tipado estricto y valores por defecto (Buena práctica)

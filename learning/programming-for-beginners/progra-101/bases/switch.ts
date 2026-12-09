@@ -1,5 +1,5 @@
 // ==========================================================================================================
-// 📋 Ejemplo de Uso: Estructura Condicional Múltiple (switch) y Alternativas en TypeScript
+// Estructura Condicional Múltiple (switch) y Alternativas en TypeScript
 // ==========================================================================================================
 // [1] Evalúa múltiples casos exactos mediante la estructura clásica switch / case / break
 // [2] Encapsula el switch en una función pura usando 'return' directo para evitar 'break' repetitivos

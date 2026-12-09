@@ -1,5 +1,5 @@
 // ==========================================================================================================
-// 📋 Ejemplo de Uso: Estructuras Condicionales en TypeScript (if, else if, else y Operador Ternario)
+// Estructuras Condicionales en TypeScript (if, else if, else y Operador Ternario)
 // ==========================================================================================================
 // [1] Evalúa una condición booleana simple mediante una estructura clásica if / else
 // [2] Implementa una evaluación escalonada (if / else if / else) encapsulada en una función pura
