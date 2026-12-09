@@ -4,7 +4,8 @@
 // [1] Define una función con estado externo para imprimir e incrementar un contador global
 // [2] Implementa una función pura con tipado estricto y valores por defecto (Buena práctica)
 // [3] Combina la función pura con un procedimiento envoltorio para evitar código repetitivo
-// [4] Nota técnica: Separar el cálculo puro de la impresión facilita probar y escalar el código
+// [4] Encapsula el estado privado mediante un Closure para eliminar variables globales sueltas
+// [5] Nota técnica: Separar el cálculo puro de la gestión de estado facilita escalar y probar el código
 // ==========================================================================================================
 
 console.log('Hello, World!');
@@ -65,3 +66,26 @@ printLineNumber(); // Line number: 1
 printLineNumber(); // Line number: 2
 printLineNumber(); // Line number: 3
 printLineNumber(); // Line number: 4
+
+// ==========================================================================================================
+// [4] Nivel Intermedio: Closure (Estado Encapsulado sin Variables Globales)
+// ==========================================================================================================
+
+// Fábrica de contadores: crea un ámbito privado para 'line' que nadie desde afuera puede alterar
+function createLinePrinter(initialLine: number = 0): () => void {
+  let line: number = initialLine;
+
+  // Retorna una función flecha que "recuerda" la variable 'line' de su entorno creador
+  return (): void => {
+    line = getNextLineNumber(line);
+    console.log(`Line number: ${line}`);
+  };
+}
+
+// Instanciamos nuestro impresor con su propia memoria interna aislada
+const printPrivateLine = createLinePrinter();
+
+printPrivateLine(); // Line number: 1
+printPrivateLine(); // Line number: 2
+printPrivateLine(); // Line number: 3
+printPrivateLine(); // Line number: 4
