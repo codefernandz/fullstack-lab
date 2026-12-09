@@ -1,5 +1,5 @@
 // ==========================================================================================================
-// 📋 Ciclo For y Control de Flujo en TypeScript (continue, break y Tablas de Multiplicar)
+// Ciclo For y Control de Flujo en TypeScript (continue, break y Tablas de Multiplicar)
 // ==========================================================================================================
 // [1] Encapsula el control de flujo ('continue' y 'break') en una función con parámetros configurables
 // [2] Implementa un generador dinámico de tablas de multiplicar encapsulado en una función tipada
@@ -14,7 +14,7 @@
 // Función que itera hasta un límite permitiendo saltar un número específico y detenerse en otro
 function runControlledLoop(maxIterations: number, skipNumber: number, stopNumber: number): void {
   for (let i: number = 0; i <= maxIterations; i++) {
-    // 'continue' salta la iteración actual y pasa directamente a la siguiente
+    // 'continue' salta la iteración actual y pasa directamente a la sniguiente
     if (i === skipNumber) continue;
 
     // 'break' finaliza el ciclo por completo al alcanzar el número de parada
