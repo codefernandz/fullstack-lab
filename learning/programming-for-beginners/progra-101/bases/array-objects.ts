@@ -93,9 +93,7 @@ console.log('\n🏆 --- 3. Consultas Profesionales sobre la Colección ---');
 console.log(`✅ Usuarios activos (${activePeople.length}):`, activeEmails);
 
 if (foundPerson) {
-  console.log(
-    `🔍 Búsqueda por ID: ${foundPerson.firstName} ${foundPerson.lastName} (${foundPerson.email})`
-  );
+  console.log(`🔍 Búsqueda por ID: ${foundPerson.firstName} ${foundPerson.lastName} (${foundPerson.email})`);
 } else {
   console.log('⚠️ No se encontró ninguna persona con el ID especificado');
 }

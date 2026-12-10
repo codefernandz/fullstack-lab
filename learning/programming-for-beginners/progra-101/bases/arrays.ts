@@ -30,9 +30,7 @@ for (let i: number = 0; i < persons.length; i++) {
   console.log(`📌 [${i}] ${persons[i]}`);
 }
 
-console.log(
-  '\n🚀 --- 2. Ciclo for...of (alternativa moderna y limpia a for...in para arreglos) ---'
-);
+console.log('\n🚀 --- 2. Ciclo for...of (alternativa moderna y limpia a for...in para arreglos) ---');
 for (const name of persons) {
   console.log(`👤 ${name}`);
 }

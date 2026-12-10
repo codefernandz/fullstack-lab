@@ -63,11 +63,7 @@ interface UserProfileOptions {
 }
 
 // Desestructuramos el objeto directamente en la firma con valores por defecto
-function createUserSummary({
-  username,
-  role = 'User',
-  isActive = true,
-}: UserProfileOptions): string {
+function createUserSummary({ username, role = 'User', isActive = true }: UserProfileOptions): string {
   const status: string = isActive ? 'Activo ✅' : 'Inactivo ❌';
   return `Usuario: ${username} | Rol: ${role} | Estado: ${status}`;
 }
