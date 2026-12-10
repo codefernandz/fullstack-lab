@@ -11,16 +11,20 @@
 // [1] Operaciones de Suma y Resta
 // ==========================================================================================================
 
+// Función pura con retorno implícito que suma dos operandos numéricos
 export const addTwoNumbers = (num1: number, num2: number): number => num1 + num2;
 
+// Función pura con retorno implícito que calcula la diferencia entre dos números
 export const subtractTwoNumbers = (num1: number, num2: number): number => num1 - num2;
 
 // ==========================================================================================================
 // [2] Operaciones de Multiplicación y División Segura
 // ==========================================================================================================
 
+// Función pura con retorno implícito que multiplica dos operandos numéricos
 export const multiplyTwoNumbers = (num1: number, num2: number): number => num1 * num2;
 
+// Función pura con cláusula de guarda que lanza una excepción controlada si el divisor es cero
 export const divideTwoNumbers = (num1: number, num2: number): number => {
   if (num2 === 0) throw new Error('Cannot divide by zero (num2 cannot be 0)');
   return num1 / num2;

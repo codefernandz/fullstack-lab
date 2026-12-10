@@ -11,35 +11,37 @@
 // [1] Estructura Clásica (switch / case / break)
 // ==========================================================================================================
 
-// Constante numérica que representa el día de la semana (1 = Lunes, 7 = Domingo)
+// Constante numérica que representa el día de la semana (1 = Monday, 7 = Sunday)
 const weekday: number = 1;
+
+console.log('[1] ESTRUCTURA CLÁSICA (SWITCH / CASE / BREAK)\n');
 
 // Evaluación múltiple: ejecuta el bloque coincidente y detiene el flujo con 'break'
 switch (weekday) {
   case 1:
-    console.log('Monday');
+    console.log('📅 Día seleccionado (1): Monday');
     break;
   case 2:
-    console.log('Tuesday');
+    console.log('📅 Día seleccionado (2): Tuesday');
     break;
   case 3:
-    console.log('Wednesday');
+    console.log('📅 Día seleccionado (3): Wednesday');
     break;
   case 4:
-    console.log('Thursday');
+    console.log('📅 Día seleccionado (4): Thursday');
     break;
   case 5:
-    console.log('Friday');
+    console.log('📅 Día seleccionado (5): Friday');
     break;
   case 6:
-    console.log('Saturday');
+    console.log('📅 Día seleccionado (6): Saturday');
     break;
   case 7:
-    console.log('Sunday');
+    console.log('📅 Día seleccionado (7): Sunday');
     break;
   default:
-    // Se ejecuta si ningún caso anterior coincide (corregido: 'is not valid')
-    console.log('Day is not valid!');
+    // Se ejecuta si ningún caso anterior coincide
+    console.log('⚠️ Error: Day is not valid! 🚫');
 }
 
 // ==========================================================================================================
@@ -68,14 +70,15 @@ function getWeekdayName(day: number): string {
   }
 }
 
-console.log('Function switch (3):', getWeekdayName(3)); // Wednesday
-console.log('Function switch (9):', getWeekdayName(9)); // Day is not valid!
+console.log('\n\n[2] FUNCIÓN PURA CON SWITCH Y RETURN DIRECTO\n');
+console.log(`✅ Resultado día 3: ${getWeekdayName(3)}`); // Wednesday
+console.log(`⚠️ Resultado día 9: ${getWeekdayName(9)}`); // Day is not valid!
 
 // ==========================================================================================================
 // [3] Nivel Avanzado: Diccionario / Objeto Lookup (Alternativa Moderna sin Switch)
 // ==========================================================================================================
 
-// Mapa clave-valor tipado con Record<number, string> para acceso directo instantáneo
+// Mapa clave-valor tipado con Record<number, string> para acceso directo instantáneo O(1)
 const WEEKDAYS_MAP: Record<number, string> = {
   1: 'Monday',
   2: 'Tuesday',
@@ -91,5 +94,6 @@ function getWeekdayFromMap(day: number): string {
   return WEEKDAYS_MAP[day] ?? 'Day is not valid!';
 }
 
-console.log('Dictionary lookup (5):', getWeekdayFromMap(5)); // Friday
-console.log('Dictionary lookup (0):', getWeekdayFromMap(0)); // Day is not valid!
+console.log('\n\n[3] DICCIONARIO / OBJETO LOOKUP (ALTERNATIVA MODERNA SIN SWITCH)\n');
+console.log(`🚀 Búsqueda en diccionario (día 5): ${getWeekdayFromMap(5)}`); // Friday
+console.log(`⚠️ Búsqueda en diccionario (día 0): ${getWeekdayFromMap(0)}`); // Day is not valid!

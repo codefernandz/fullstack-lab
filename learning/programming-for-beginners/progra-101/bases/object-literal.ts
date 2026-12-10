@@ -64,7 +64,7 @@ const person: Person = {
   },
 };
 
-console.log('👤 --- 1. Inspección y Métodos de Persona ---');
+console.log('[1] INSPECCIÓN Y MÉTODOS DE PERSONA\n');
 console.log('📌 Objeto completo:', person);
 console.log(`🔤 Nombre en mayúsculas: ${person.firstName.toUpperCase()}`);
 console.log(`✅ Nombre completo (método): ${person.getFullName()}`);
@@ -97,8 +97,8 @@ const youtubeVideo: YoutubeVideo = {
   isPublic: true,
 };
 
-console.log('\n📦 --- 2. Entidades Modeladas ---');
-console.log(`🚗 Vehículo: ${car.brand} ${car.model} (${car.year}) - Color: ${car.color}`);
+console.log('\n\n[2] MODELADO DE ENTIDADES DEL MUNDO REAL\n');
+console.log(`🚗 Vehículo: ${car.brand} ${car.model} (${car.year}) — Color: ${car.color}`);
 console.log(`📺 Televisor: ${smartTv.brand} ${smartTv.screenSizeInches}" (${smartTv.resolution})`);
 console.log(`🎬 Video: "${youtubeVideo.title}" por ${youtubeVideo.channel}`);
 
@@ -115,10 +115,10 @@ function formatVideoSummary({ title, channel, durationSeconds, views }: YoutubeV
 // Función pura que verifica el estado de encendido de un vehículo sin mutar el objeto original
 function getCarStatus({ brand, model, isRunning }: Car): string {
   return isRunning
-    ? `El ${brand} ${model} está encendido y listo para conducir`
-    : `El ${brand} ${model} tiene el motor apagado`;
+    ? `🟢 El ${brand} ${model} está encendido y listo para conducir`
+    : `🔴 El ${brand} ${model} tiene el motor apagado`;
 }
 
-console.log('\n🏆 --- 3. Procesamiento Profesional con Funciones Puras ---');
+console.log('\n\n[3] PROCESAMIENTO PROFESIONAL CON FUNCIONES PURAS\n');
 console.log(`📊 Resumen de video: ${formatVideoSummary(youtubeVideo)}`);
 console.log(`🔑 Estado del auto: ${getCarStatus(car)}`);

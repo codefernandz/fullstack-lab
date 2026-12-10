@@ -15,11 +15,12 @@
 const firstName: string = 'Luis';
 const lastName: string = 'Fernandez';
 
-console.log(firstName, lastName);
-
 // Interpolación de cadenas utilizando Template Literals (backticks)
 const fullName: string = `${firstName} ${lastName}`;
-console.log('full-name:', fullName);
+
+console.log('[1] CADENAS DE TEXTO (STRINGS)\n');
+console.log('👤 Nombre y apellido:', firstName, lastName);
+console.log(`✅ Nombre completo (Template Literal): ${fullName}`);
 
 // ==========================================================================================================
 // [2] Números y Operaciones Aritméticas (Numbers)
@@ -29,12 +30,14 @@ console.log('full-name:', fullName);
 const number1: number = 10;
 const number2: number = 20;
 
-// Cálculo de operaciones básicas (TypeScript infiere automáticamente el tipo 'number')
+// Cálculo de operaciones básicas con tipado explícito
 const sum: number = number1 + number2;
 const subtract: number = number1 - number2;
 
-console.log('sum:', sum);
-console.log('subtract:', subtract);
+console.log('\n\n[2] NÚMEROS Y OPERACIONES ARITMÉTICAS (NUMBERS)\n');
+console.log(`🔢 Operandos: ${number1} y ${number2}`);
+console.log(`➕ Suma (${number1} + ${number2}): ${sum}`);
+console.log(`➖ Resta (${number1} - ${number2}): ${subtract}`);
 
 // ==========================================================================================================
 // [3] Valores Lógicos y Negación (Booleans)
@@ -48,6 +51,7 @@ const hasKids: boolean = false;
 // Reasignación invirtiendo el valor booleano actual mediante el operador de negación (!)
 isActive = !isActive;
 
-console.log('isActive:', isActive); // false
-console.log('isRunning:', !isRunning); // true (solo invierte la salida en consola, no la variable)
-console.log('hasKids:', hasKids); // false
+console.log('\n\n[3] VALORES LÓGICOS Y NEGACIÓN (BOOLEANS)\n');
+console.log(`🔄 Estado activo (isActive invertido): ${isActive ? '🟢 true' : '🔴 false'}`);
+console.log(`⚡ En ejecución (!isRunning en consola): ${!isRunning ? '🟢 true' : '🔴 false'}`);
+console.log(`👶 Tiene hijos (hasKids): ${hasKids ? '🟢 true' : '🔴 false'}`);

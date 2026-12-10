@@ -58,7 +58,7 @@ const people: Person[] = [
   },
 ];
 
-console.log('📋 --- 1. Colección Completa de Personas ---');
+console.log('[1] COLECCIÓN COMPLETA DE PERSONAS\n');
 console.log('📌 Total de registros:', people.length);
 console.log(people);
 
@@ -66,10 +66,10 @@ console.log(people);
 // [3] Iteración y Formateo Limpio con Desestructuración
 // ==========================================================================================================
 
-console.log('\n👥 --- 2. Listado Formateado de Personal ---');
-people.forEach(({ id, firstName, lastName, occupation, isActive }: Person) => {
-  const statusIcon: string = isActive ? '🟢 Activo' : '🔴 Inactivo';
-  console.log(`🆔 [${id}] ${firstName} ${lastName} — ${occupation} (${statusIcon})`);
+console.log('\n\n[2] LISTADO FORMATEADO DE PERSONAL\n');
+people.forEach(({ id, firstName, lastName, age, occupation, isActive }: Person) => {
+  const statusBadge: string = isActive ? '🟢 Activo' : '🔴 Inactivo';
+  console.log(`🆔 [${id}] 👤 ${firstName} ${lastName} (${age} años) — 💼 ${occupation} | ${statusBadge}`);
 });
 
 // ==========================================================================================================
@@ -89,11 +89,11 @@ function findPersonById(peopleList: Person[], targetId: number): Person | undefi
 
 const foundPerson: Person | undefined = findPersonById(people, 2);
 
-console.log('\n🏆 --- 3. Consultas Profesionales sobre la Colección ---');
+console.log('\n\n[3] CONSULTAS PROFESIONALES SOBRE LA COLECCIÓN\n');
 console.log(`✅ Usuarios activos (${activePeople.length}):`, activeEmails);
 
 if (foundPerson) {
-  console.log(`🔍 Búsqueda por ID: ${foundPerson.firstName} ${foundPerson.lastName} (${foundPerson.email})`);
+  console.log(`🔍 Búsqueda por ID: 👤 ${foundPerson.firstName} ${foundPerson.lastName} — 📧 ${foundPerson.email}`);
 } else {
-  console.log('⚠️ No se encontró ninguna persona con el ID especificado');
+  console.log('⚠️ No se encontró ninguna persona con el ID especificado 🚫');
 }

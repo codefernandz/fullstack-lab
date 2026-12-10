@@ -12,29 +12,32 @@
 // [1] Funciones Procedimentales (void) con Parámetros Opcionales y por Defecto
 // ==========================================================================================================
 
-// 'greeting' tiene un valor por defecto ('Hello') y 'lastName?' es opcional (puede ser undefined)
-function greetUser(firstName: string, lastName?: string, greeting: string = 'Hello'): void {
+// 'greeting' tiene un valor por defecto ('Hola') y 'lastName?' es opcional (puede ser undefined)
+function greetUser(firstName: string, lastName?: string, greeting: string = 'Hola'): void {
   const fullName: string = lastName ? `${firstName} ${lastName}` : firstName;
-  console.log(`${greeting}, ${fullName}! 👋`);
+  console.log(`👋 ${greeting}, ${fullName}!`);
 }
 
 const firstName: string = 'Luis';
 
-greetUser(firstName); // Hello, Luis! 👋
-greetUser(firstName, 'Fernandez'); // Hello, Luis Fernandez! 👋
-greetUser(firstName, 'Fernandez', 'Welcome'); // Welcome, Luis Fernandez! 👋
+console.log('[1] FUNCIONES CON PARÁMETROS OPCIONALES Y POR DEFECTO\n');
+greetUser(firstName); // 👋 Hola, Luis!
+greetUser(firstName, 'Fernandez'); // 👋 Hola, Luis Fernandez!
+greetUser(firstName, 'Fernandez', 'Bienvenido'); // 👋 Bienvenido, Luis Fernandez!
 
 // ==========================================================================================================
 // [2] Funciones Puras con Retorno Tipado Explícito
 // ==========================================================================================================
 
-// Función pura: recibe dos números y garantiza retornar siempre un 'number' (corregido: addTwoNumbers)
+// Función pura: recibe dos números y garantiza retornar siempre un 'number'
 function addTwoNumbers(num1: number, num2: number): number {
   return num1 + num2;
 }
 
 const totalSum: number = addTwoNumbers(15, 25);
-console.log('\nSum result:', totalSum); // 40
+
+console.log('\n\n[2] FUNCIONES PURAS CON RETORNO TIPADO EXPLÍCITO\n');
+console.log(`➕ Resultado de la suma (15 + 25): ${totalSum}`); // 40
 
 // ==========================================================================================================
 // [3] Funciones Flecha (Arrow Functions) y Retorno Implícito
@@ -48,8 +51,9 @@ const calculatePercentage = (value: number, percentage: number): number => {
   return (value * percentage) / 100;
 };
 
-console.log('Multiply (4 * 5):', multiplyNumbers(4, 5)); // 20
-console.log('20% of 150:', calculatePercentage(150, 20)); // 30
+console.log('\n\n[3] FUNCIONES FLECHA (ARROW FUNCTIONS)\n');
+console.log(`✖️ Multiplicación (4 * 5): ${multiplyNumbers(4, 5)}`); // 20
+console.log(`📊 Porcentaje (20% de 150): ${calculatePercentage(150, 20)}`); // 30
 
 // ==========================================================================================================
 // [4] Nivel Profesional: Parámetros como Objeto Tipado (Evita el orden rígido de argumentos)
@@ -64,10 +68,10 @@ interface UserProfileOptions {
 
 // Desestructuramos el objeto directamente en la firma con valores por defecto
 function createUserSummary({ username, role = 'User', isActive = true }: UserProfileOptions): string {
-  const status: string = isActive ? 'Activo ✅' : 'Inactivo ❌';
-  return `Usuario: ${username} | Rol: ${role} | Estado: ${status}`;
+  const statusBadge: string = isActive ? '🟢 Activo' : '🔴 Inactivo';
+  return `👤 Usuario: ${username} | 🛡️ Rol: ${role} | Estado: ${statusBadge}`;
 }
 
-console.log('\n--- Resumen con Objeto Tipado ---');
-console.log(createUserSummary({ username: 'luis_dev' }));
-console.log(createUserSummary({ username: 'fernando_h', role: 'Admin', isActive: true }));
+console.log('\n\n[4] PARÁMETROS COMO OBJETO TIPADO (BUENA PRÁCTICA)\n');
+console.log(`✅ ${createUserSummary({ username: 'luis_dev' })}`);
+console.log(`✅ ${createUserSummary({ username: 'fernando_h', role: 'Admin', isActive: true })}`);

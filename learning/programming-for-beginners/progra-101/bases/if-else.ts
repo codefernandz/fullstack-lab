@@ -8,7 +8,7 @@
 // [5] Nota técnica: Usar 'return' temprano dentro de funciones elimina 'else if' innecesarios y variables 'let'
 // ==========================================================================================================
 
-console.log('Start of the program ↓');
+console.log('🚀 Inicio del programa ↓\n');
 
 // ==========================================================================================================
 // [1] Condicional Básico (if / else)
@@ -17,11 +17,13 @@ console.log('Start of the program ↓');
 // Estado booleano constante que determina la acción a ejecutar
 const isTired: boolean = false;
 
+console.log('[1] CONDICIONAL BÁSICO (IF / ELSE)\n');
+
 // Evaluación directa de dos caminos posibles
 if (isTired) {
-  console.log('To drink coffee ☕️');
+  console.log('☕ Tomar café para despertar');
 } else {
-  console.log('To drink water 🧊');
+  console.log('🧊 Tomar agua fresca');
 }
 
 // ==========================================================================================================
@@ -31,11 +33,11 @@ if (isTired) {
 // Función pura que evalúa la calificación y retorna el estado académico del alumno
 function evaluateStudentGrade(grade: number): string {
   if (grade >= 60) {
-    return 'Alumno aprueba la clase ✅';
+    return '✅ Alumno aprueba la clase';
   } else if (grade >= 50) {
-    return 'Alumno debe presentar examen de recuperación ⚠️';
+    return '⚠️ Alumno debe presentar examen de recuperación';
   } else {
-    return 'Alumno NO aprueba la clase ❌';
+    return '❌ Alumno NO aprueba la clase';
   }
 }
 
@@ -43,9 +45,10 @@ function evaluateStudentGrade(grade: number): string {
 const numericGrade: number = 90;
 const message: string = evaluateStudentGrade(numericGrade);
 
-console.log({ numericGrade, message }); // { numericGrade: 90, message: 'Alumno aprueba la clase ✅' }
-console.log({ numericGrade: 55, message: evaluateStudentGrade(55) }); // Caso de recuperación
-console.log({ numericGrade: 40, message: evaluateStudentGrade(40) }); // Caso reprobado
+console.log('\n\n[2] CONDICIONAL ESCALONADO (IF / ELSE IF / ELSE)\n');
+console.log(`📊 Nota ${numericGrade}: ${message}`);
+console.log(`📊 Nota 55: ${evaluateStudentGrade(55)}`);
+console.log(`📊 Nota 40: ${evaluateStudentGrade(40)}`);
 
 // ==========================================================================================================
 // [3] Conversión de Calificaciones a Letras (A - F) con Early Return
@@ -72,17 +75,20 @@ function getGradeLetter(grade: number): GradeLetter {
 const grade: number = 70;
 const gradeLetter: GradeLetter = getGradeLetter(grade);
 
-console.log(`La nota del alumno (${grade}) es -> ${gradeLetter}`); // C
-console.log(`La nota del alumno (95) es -> ${getGradeLetter(95)}`); // A
-console.log(`La nota del alumno (45) es -> ${getGradeLetter(45)}`); // F
+console.log('\n\n[3] CONVERSIÓN DE NOTAS A LETRAS (EARLY RETURN)\n');
+console.log(`🎓 La nota del alumno (${grade}) equivale a -> 🏅 ${gradeLetter}`);
+console.log(`🎓 La nota del alumno (95) equivale a -> 🏅 ${getGradeLetter(95)}`);
+console.log(`🎓 La nota del alumno (45) equivale a -> 📕 ${getGradeLetter(45)}`);
+console.log(`⚠️ Prueba fuera de rango (-5) -> 🚫 ${getGradeLetter(-5)}`);
 
 // ==========================================================================================================
 // [4] Refactorización Limpia: Operador Ternario (Bonus / Buena Práctica)
 // ==========================================================================================================
 
 // Alternativa en una sola línea para el bloque [1] sin necesidad de escribir if / else
-const drinkRecommendation: string = isTired ? 'To drink coffee ☕️' : 'To drink water 🧊';
+const drinkRecommendation: string = isTired ? '☕ Tomar café para despertar' : '🧊 Tomar agua fresca';
 
-console.log('Ternary result:', drinkRecommendation);
+console.log('\n\n[4] OPERADOR TERNARIO (BUENA PRÁCTICA)\n');
+console.log(`⚡ Resultado ternario: ${drinkRecommendation}`);
 
-console.log('End of the program ↑');
+console.log('\n🏁 Fin del programa ↑');

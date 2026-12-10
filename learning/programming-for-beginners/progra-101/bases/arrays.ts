@@ -18,26 +18,28 @@ const flowers: string[] = ['Rose', 'Sunflower', 'Tulip', 'Lily'];
 const salaries: number[] = [1500, 2400, 3500];
 const persons: string[] = ['Luis', 'Raulimar', 'Raquel'];
 
+console.log('[1] DECLARACIÓN Y INSPECCIÓN DE ARREGLOS\n');
 console.log('🌸 Lista de flores:', flowers);
 console.log('🔢 Total de flores:', flowers.length);
+console.log('📭 Lista vacía inicializada:', emptyList.length);
 
 // ==========================================================================================================
 // [2] Formas de Iterar un Arreglo (for, for...of y forEach)
 // ==========================================================================================================
 
-console.log('\n🔄 --- 1. Ciclo for clásico (útil cuando necesitas el índice numérico) ---');
+console.log('\n\n[2] CICLO FOR CLÁSICO (CON ÍNDICE NUMÉRICO)\n');
 for (let i: number = 0; i < persons.length; i++) {
-  console.log(`📌 [${i}] ${persons[i]}`);
+  console.log(`📌 [${i}] 👤 ${persons[i]}`);
 }
 
-console.log('\n🚀 --- 2. Ciclo for...of (alternativa moderna y limpia a for...in para arreglos) ---');
+console.log('\n\n[3] CICLO FOR...OF (MODERNO Y RECOMENDADO PARA ARREGLOS)\n');
 for (const name of persons) {
   console.log(`👤 ${name}`);
 }
 
-console.log('\n⚡ --- 3. Método funcional .forEach() ---');
+console.log('\n\n[4] MÉTODO FUNCIONAL .FOREACH()\n');
 persons.forEach((name: string, index: number) => {
-  console.log(`✅ ${index + 1}. ${name}`);
+  console.log(`✅ ${index + 1}. 👤 ${name}`);
 });
 
 // ==========================================================================================================
@@ -47,13 +49,13 @@ persons.forEach((name: string, index: number) => {
 // Función que relaciona dos arreglos por índice, validando que tengan la misma cantidad de elementos
 function printPersonSalaries(names: string[], personSalaries: number[]): void {
   if (names.length !== personSalaries.length) {
-    console.log('⚠️ Error: La cantidad de personas y salarios no coincide');
+    console.log('⚠️ Error: La cantidad de personas y salarios no coincide 🚫');
     return;
   }
 
-  console.log('\n💰 --- Reporte de Salarios (Arreglos Paralelos) ---');
+  console.log('\n\n[5] REPORTE DE SALARIOS (ARREGLOS PARALELOS)\n');
   for (let i: number = 0; i < names.length; i++) {
-    console.log(`💵 ${names[i]} tiene un salario de $${personSalaries[i]}`);
+    console.log(`👤 ${names[i]} — 💵 Salario: $${personSalaries[i]}`);
   }
 }
 
@@ -75,7 +77,7 @@ const employees: Employee[] = [
   { name: 'Raquel', salary: 3500 },
 ];
 
-console.log('\n🏆 --- Reporte Profesional (Arreglo de Objetos Tipados) ---');
+console.log('\n\n[6] REPORTE PROFESIONAL (ARREGLO DE OBJETOS TIPADOS)\n');
 employees.forEach(({ name, salary }: Employee) => {
-  console.log(`💼 ${name} tiene un salario de $${salary}`);
+  console.log(`💼 ${name} — 💰 Salario: $${salary}`);
 });

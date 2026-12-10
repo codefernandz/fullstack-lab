@@ -14,18 +14,19 @@
 // Función que itera hasta un límite permitiendo saltar un número específico y detenerse en otro
 function runControlledLoop(maxIterations: number, skipNumber: number, stopNumber: number): void {
   for (let i: number = 0; i <= maxIterations; i++) {
-    // 'continue' salta la iteración actual y pasa directamente a la sniguiente
+    // 'continue' salta la iteración actual y pasa directamente a la siguiente
     if (i === skipNumber) continue;
 
     // 'break' finaliza el ciclo por completo al alcanzar el número de parada
     if (i === stopNumber) break;
 
-    console.log('i:', i);
+    console.log(`🔢 Valor de i: ${i}`);
   }
 
-  console.log('End of loop execution\n');
+  console.log('🏁 Fin de la ejecución del ciclo controlado');
 }
 
+console.log('[1] CONTROL DE FLUJO EN CICLO FOR (CONTINUE Y BREAK)\n');
 // Ejecución: cuenta hasta 10, salta el 2 y se detiene al llegar al 5 (Imprime: 0, 1, 3, 4)
 runControlledLoop(10, 2, 5);
 
@@ -37,17 +38,18 @@ runControlledLoop(10, 2, 5);
 function printMultiplicationTable(base: number = 2, limit: number = 10): void {
   // Validación defensiva para evitar límites negativos
   if (limit < 0) {
-    console.log('El límite debe ser un número positivo ⚠️');
+    console.log('⚠️ Error: El límite debe ser un número positivo 🚫');
     return;
   }
 
-  console.log(`--- Tabla del ${base} (hasta ${limit}) ---`);
+  console.log(`\n✖️ Tabla del ${base} (hasta ${limit}):`);
 
   for (let i: number = 1; i <= limit; i++) {
-    console.log(`${base} x ${i} = ${base * i}`);
+    console.log(`📌 ${base} x ${i} = ${base * i}`);
   }
 }
 
+console.log('\n\n[2] TABLA DE MULTIPLICAR (PROCEDIMIENTO DIRECTO)\n');
 printMultiplicationTable(); // Usa valores por defecto (tabla del 2 hasta el 10)
 printMultiplicationTable(5, 5); // Tabla del 5 hasta el 5
 
@@ -66,5 +68,6 @@ function buildMultiplicationTable(base: number, limit: number = 10): string[] {
   return tableRows;
 }
 
+console.log('\n\n[3] TABLA DE MULTIPLICAR PURA (RETORNO DE ARREGLO)\n');
 const tableOfSeven: string[] = buildMultiplicationTable(7, 5);
-console.log('\nTabla pura como arreglo:', tableOfSeven);
+console.log('✅ Tabla pura generada como arreglo:', tableOfSeven);
