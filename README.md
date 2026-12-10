@@ -28,20 +28,19 @@ Biblioteca personal de código, ejercicios y notas de referencia para consultar 
 | Carpeta     | Contenido                                                                      |
 | ----------- | ------------------------------------------------------------------------------ |
 | `learning/` | Cursos de formación (`NN-nombre`), cada uno con sus secciones y proyecto final |
-| `docs/`     | Apuntes, guías y cheatsheets transversales                                     |
 | `sandbox/`  | Pruebas rápidas y snippets sueltos                                             |
 
 ## 📐 Convenciones
 
-- Carpetas de curso: `NN-nombre-kebab-case` (ej. `01-programming-for-beginners-first-steps`)
+- Carpetas de curso: `NN-nombre-kebab-case` (ej. `programming-for-beginners`)
 - Secciones dentro del curso: `NN-tema`
 - Commits: `feat(<area>): <descripción>` / `docs(<area>): <descripción>`
 
 ## 📚 Cursos
 
-| #   | Curso       | Estado |
-| --- | ----------- | ------ |
-| –   | _pendiente_ | –      |
+| #   | Curso                                  | Estado      |
+| --- | -------------------------------------- | ----------- |
+| 01  | Programming for Beginners (Progra 101) | 🟨 en curso |
 
 ## 🚦 Estado de los cursos
 
