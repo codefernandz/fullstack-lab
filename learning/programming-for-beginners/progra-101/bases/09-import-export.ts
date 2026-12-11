@@ -8,7 +8,7 @@
 // [5] Nota técnica: Las importaciones nombradas permiten 'Tree Shaking' (empaquetar solo lo que usas)
 // ==========================================================================================================
 
-import { addTwoNumbers, divideTwoNumbers, multiplyTwoNumbers, subtractTwoNumbers } from './math-helpers';
+import { addTwoNumbers, divideTwoNumbers, multiplyTwoNumbers, subtractTwoNumbers } from './08-math-helpers';
 
 // ==========================================================================================================
 // [1] Definición de Operandos de Prueba
