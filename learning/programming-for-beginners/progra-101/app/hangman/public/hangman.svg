@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://w3.org">
+  <!-- Fondo oscuro redondeado -->
+  <rect width="64" height="64" rx="14" fill="#0f172a" />
+
+  <!-- Base, poste y travesaño de la horca -->
+  <line x1="12" y1="54" x2="36" y2="54" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+  <line x1="20" y1="54" x2="20" y2="12" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+  <line x1="20" y1="12" x2="44" y2="12" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Cuerda -->
+  <line x1="44" y1="12" x2="44" y2="20" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Cabeza y cuerpo en azul TypeScript (#3178c6) -->
+  <circle cx="44" cy="27" r="7" fill="#0f172a" stroke="#3178c6" stroke-width="3.5" />
+  <line x1="44" y1="34" x2="44" y2="48" stroke="#3178c6" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="44" y1="39" x2="37" y2="44" stroke="#3178c6" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="44" y1="39" x2="51" y2="44" stroke="#3178c6" stroke-width="3.5" stroke-linecap="round" />
+</svg>
