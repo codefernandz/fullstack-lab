@@ -32,15 +32,15 @@ Biblioteca personal de código, ejercicios y notas de referencia para consultar 
 
 ## 📐 Convenciones
 
-- Carpetas de curso: `NN-nombre-kebab-case` (ej. `programming-for-beginners`)
+- Carpetas de curso: `NN-nombre-kebab-case` (ej. `01-programming-for-beginners`)
 - Secciones dentro del curso: `NN-tema`
 - Commits: `feat(<area>): <descripción>` / `docs(<area>): <descripción>`
 
 ## 📚 Cursos
 
-| #   | Curso                                  | Estado      |
-| --- | -------------------------------------- | ----------- |
-| 01  | Programming for Beginners (Progra 101) | 🟨 en curso |
+| #   | Curso                                  | Estado        |
+| --- | -------------------------------------- | ------------- |
+| 01  | Programming for Beginners (Progra 101) | ✅ completado |
 
 ## 🚦 Estado de los cursos
 
