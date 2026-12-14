@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# Hangman — Juego del ahorcado
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación interactiva del juego del ahorcado, desarrollada con React, TypeScript y Vite. La interfaz y los mensajes del juego están en español.
 
-Currently, two official plugins are available:
+## Cómo jugar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. El juego selecciona al azar una palabra del banco de términos tecnológicos.
+2. Elige letras con el teclado en pantalla. El alfabeto incluye la `Ñ`.
+3. Las letras correctas se revelan en la palabra. Cada letra incorrecta suma un intento.
+4. Gana al descubrir la palabra antes de llegar al máximo de **9 intentos fallidos**. Si los agotas, el juego revela la palabra.
+5. Pulsa **¿Nuevo juego?** para empezar otra partida.
 
-## React Compiler
+Las letras ya elegidas quedan deshabilitadas y la ilustración SVG del ahorcado progresa con los intentos fallidos.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos
 
-## Expanding the ESLint configuration
+- Node.js
+- npm
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Instalación y desarrollo
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Desde esta carpeta:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Abre en el navegador la dirección local que muestra Vite.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Comandos
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev      # Inicia el servidor de desarrollo
+npm run build    # Comprueba TypeScript y genera la versión de producción
+npm run lint     # Ejecuta ESLint
+npm run preview  # Previsualiza la compilación de producción
 ```
+
+## Estructura de `src`
+
+| Ruta                                                             | Responsabilidad                                                         |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [`App.tsx`](./src/App.tsx)                                       | Ensambla la pantalla y conecta los componentes con la lógica del juego. |
+| [`hooks/useHangman.ts`](./src/hooks/useHangman.ts)               | Mantiene el estado, valida las letras y determina victoria o derrota.   |
+| [`helper/randomWord.ts`](./src/helper/randomWord.ts)             | Contiene el banco y la selección aleatoria de palabras.                 |
+| [`helper/letters.ts`](./src/helper/letters.ts)                   | Define el alfabeto usado por el teclado.                                |
+| [`components/Keyboard.tsx`](./src/components/Keyboard.tsx)       | Muestra las letras disponibles y gestiona su selección.                 |
+| [`components/WordDisplay.tsx`](./src/components/WordDisplay.tsx) | Muestra la palabra oculta y el contador de intentos.                    |
+| [`components/GameStatus.tsx`](./src/components/GameStatus.tsx)   | Presenta el mensaje final de victoria o derrota.                        |
+| [`components/HangImage.tsx`](./src/components/HangImage.tsx)     | Dibuja las etapas del ahorcado como SVG.                                |
+| [`App.css`](./src/App.css) y [`index.css`](./src/index.css)      | Estilos de la interfaz y configuración visual global.                   |
