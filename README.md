@@ -38,9 +38,16 @@ Biblioteca personal de código, ejercicios y notas de referencia para consultar 
 
 ## 📚 Cursos
 
-| #   | Curso                                  | Estado        |
-| --- | -------------------------------------- | ------------- |
-| 01  | Programming for Beginners (Progra 101) | ✅ completado |
+| #   | Curso                                                                                               | Estado        |
+| --- | --------------------------------------------------------------------------------------------------- | ------------- |
+| 01  | [Programming for Beginners (Progra 101)](./learning/programming-for-beginners/progra-101/README.md) | ✅ completado |
+| 02  | [Visual Studio Code (vscode)](./learning/visual-studio-code/vscode/README.md)                       | ✅ completado |
+
+## 📓 Guías de estudio
+
+- [Conceptos de TypeScript — Progra 101](./notebook/progra-101-conceptos-typescript.ipynb)
+- [Snippets de TypeScript — Progra 101](./notebook/progra-101-snippets-typescript.ipynb)
+- [Guía de Visual Studio Code](./notebook/visual-studio-code-guia.ipynb)
 
 ## 🚦 Estado de los cursos
 
