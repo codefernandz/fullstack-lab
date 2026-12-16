@@ -1,0 +1,57 @@
+project:
+  name: Legion of Doom - Phoenix Initiative
+  version: 2
+  headquarters: hideouts/forbidden-fortress.md
+  previous_exercise: ../02-legion-of-doom/README.md
+
+missions:
+  - id: OBM-001
+    name: World Bank Operation
+    status: cancelled
+    lead: Lex Luthor
+    reason: The Council cancelled the operation before execution after increased hero attention.
+    next_step: Review funding plans without accessing external financial systems.
+
+  - id: PSC-002
+    name: Glaciar-1 Recovery
+    status: under-review
+    lead: Brainiac
+    team:
+      - Brainiac
+      - Doctor Doom
+      - Magneto
+    objective: Recover the prototype records and confirm the lunar station is ready for a safe demonstration.
+    location: hideouts/lunar-base.md
+    plan: plans/glaciar-recovery.md
+    review_date: 2025-07-14
+
+  - id: PKR-003
+    name: Krypton Project
+    status: postponed
+    lead: Mystique
+    reason: The Council will not proceed until it agrees on new privacy and oversight rules.
+    plan: ../02-legion-of-doom/plans/superman-cloning.md
+
+  - id: OPE-004
+    name: Phoenix Initiative
+    status: active
+    lead: Lex Luthor
+    team:
+      - Magneto
+      - Mystique
+      - Brainiac
+      - Doctor Doom
+    objective: Restore team coordination, account for equipment, and prepare a harmless Glaciar-1 demonstration.
+    plan: plans/phoenix-initiative.md
+    review_date: 2025-08-01
+
+archive:
+  retention_days: 90
+  owner: Brainiac
+  last_reviewed: 2025-07-01
+
+history:
+  - id: INC-2025-021
+    event: Lunar communications outage
+    outcome: Field work paused; all crew members returned safely.
+    follow_up: Replace the damaged antenna and review the station inventory.

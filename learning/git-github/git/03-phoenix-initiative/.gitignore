@@ -1,0 +1,18 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Installed dependencies and generated output
+node_modules/
+dist/
+
+# Local logs; keep the fictional sample log tracked
+logs/*.log
+!logs/mission.log
+
+# Editor and operating-system files
+.DS_Store
+.vscode/
+.idea/
+*.swp
