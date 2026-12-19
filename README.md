@@ -1,6 +1,4 @@
-<div align="center">
-
-# ⚡ Fullstack Lab
+# Fullstack Lab
 
 **Laboratorio fullstack: front, back, bases de datos y apuntes técnicos.**
 
@@ -23,20 +21,20 @@ Biblioteca personal de código, ejercicios y notas de referencia para consultar 
 
 ---
 
-## 📂 Estructura
+## Estructura
 
 | Carpeta     | Contenido                                                                      |
 | ----------- | ------------------------------------------------------------------------------ |
 | `learning/` | Cursos de formación (`NN-nombre`), cada uno con sus secciones y proyecto final |
 | `sandbox/`  | Pruebas rápidas y snippets sueltos                                             |
 
-## 📐 Convenciones
+## Convenciones
 
 - Carpetas de curso: `NN-nombre-kebab-case` (ej. `01-programming-for-beginners`)
 - Secciones dentro del curso: `NN-tema`
 - Commits: `feat(<area>): <descripción>` / `docs(<area>): <descripción>`
 
-## 📚 Cursos
+## Cursos
 
 | #   | Curso                                                                                               | Estado        |
 | --- | --------------------------------------------------------------------------------------------------- | ------------- |
@@ -44,12 +42,12 @@ Biblioteca personal de código, ejercicios y notas de referencia para consultar 
 | 02  | [Visual Studio Code (vscode)](./learning/visual-studio-code/vscode/README.md)                       | ✅ completado |
 | 03  | [Git y GitHub (git)](./learning/git-github/git/)                                                    | 🟨 en curso   |
 
-## 📓 Guías de estudio
+## Guías de estudio
 
 - [Conceptos de TypeScript — Progra 101](./notebook/progra-101-conceptos-typescript.ipynb)
 - [Snippets de TypeScript — Progra 101](./notebook/progra-101-snippets-typescript.ipynb)
 - [Guía de Visual Studio Code](./notebook/visual-studio-code-guia.ipynb)
 
-## 🚦 Estado de los cursos
+## Estado de los cursos
 
 `⬜ pendiente` · `🟨 en curso` · `✅ completado`
