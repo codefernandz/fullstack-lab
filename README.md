@@ -42,6 +42,7 @@ Biblioteca personal de código, ejercicios y notas de referencia para consultar 
 | --- | --------------------------------------------------------------------------------------------------- | ------------- |
 | 01  | [Programming for Beginners (Progra 101)](./learning/programming-for-beginners/progra-101/README.md) | ✅ completado |
 | 02  | [Visual Studio Code (vscode)](./learning/visual-studio-code/vscode/README.md)                       | ✅ completado |
+| 03  | [Git y GitHub (git)](./learning/git-github/git/)                                                    | 🟨 en curso   |
 
 ## 📓 Guías de estudio
 
