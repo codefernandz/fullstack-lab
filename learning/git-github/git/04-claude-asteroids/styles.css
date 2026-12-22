@@ -2,16 +2,18 @@
    Asteroids — interfaz HUD arcade
    ==========================================================================================================
    [1] Tema global y reset
-   [2] HUD superior y estado
+   [2] HUD superior y estado de la partida
    [3] Campo de juego y superposiciones
    [4] Panel de telemetría y controles
-   [5] HUD inferior, animaciones y adaptación responsive
+   [5] HUD inferior y animaciones
+   [6] Diseño responsive
    [N] Nota técnica: estos estilos presentan la interfaz; la lógica del juego vive en game.js.
    ========================================================================================================== */
 
 /* ==========================================================================================================
    [1] Tema global y reset
    ========================================================================================================== */
+/* Paleta del HUD, colores de estado y fuente monoespaciada */
 :root {
   color-scheme: dark;
   --bg: #05070d;
@@ -26,12 +28,14 @@
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
+/* Reset universal: sin márgenes ni paddings por defecto y box-sizing consistente */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Fondo espacial con degradado radial y distribución en columna */
 body {
   min-height: 100vh;
   display: flex;
@@ -41,10 +45,12 @@ body {
   font-family: var(--mono);
 }
 
+/* Los botones heredan la tipografía del documento */
 button {
   font: inherit;
 }
 
+/* Líneas horizontales fijas que simulan la pantalla de una máquina arcade */
 .scanlines {
   position: fixed;
   inset: 0;
@@ -57,6 +63,7 @@ button {
 /* ==========================================================================================================
    [2] HUD superior y estado
    ========================================================================================================== */
+/* HUD superior con degradado oscuro y borde inferior */
 .hud-top {
   min-height: 76px;
   display: flex;
@@ -68,12 +75,14 @@ button {
   background: linear-gradient(180deg, rgba(11, 17, 32, 0.9), rgba(5, 7, 13, 0.6));
 }
 
+/* Bloque de marca: símbolo y textos */
 .brand {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
+/* Símbolo de la marca con resplandor y animación de pulso */
 .logo {
   color: var(--cyan);
   font-size: 34px;
@@ -81,6 +90,7 @@ button {
   animation: pulse 2s infinite;
 }
 
+/* Título principal del HUD con resplandor cian */
 .hud-top h1 {
   color: #fff;
   font-size: 20px;
@@ -88,12 +98,14 @@ button {
   text-shadow: 0 0 10px rgba(56, 225, 255, 0.4);
 }
 
+/* Subtítulo técnico en mayúsculas y tamaño reducido */
 .hud-top p {
   color: var(--dim);
   font-size: 10px;
   letter-spacing: 1.7px;
 }
 
+/* Indicador de estado de la partida en la esquina derecha */
 .status {
   display: flex;
   align-items: center;
@@ -103,6 +115,7 @@ button {
   letter-spacing: 1.5px;
 }
 
+/* Punto luminoso que pulsa según el estado */
 .status .dot {
   width: 9px;
   height: 9px;
@@ -112,10 +125,12 @@ button {
   animation: pulse 1.2s infinite;
 }
 
+/* Estado de advertencia durante la reconstrucción de la nave */
 .status.warn {
   color: var(--amber);
 }
 
+/* Estado de peligro en game over */
 .status.danger {
   color: var(--red);
 }
@@ -123,6 +138,7 @@ button {
 /* ==========================================================================================================
    [3] Campo de juego y superposiciones
    ========================================================================================================== */
+/* Distribución principal: campo de juego y panel lateral */
 .stage {
   flex: 1;
   display: grid;
@@ -130,6 +146,7 @@ button {
   min-height: 0;
 }
 
+/* Marco del campo de juego con proporción 4:3 y borde técnico */
 .game-wrap {
   position: relative;
   width: min(100%, 1000px);
@@ -144,6 +161,7 @@ button {
     inset 0 0 30px rgba(56, 225, 255, 0.03);
 }
 
+/* El canvas ocupa todo el marco y se escala manteniendo la proporción */
 #canvas {
   position: absolute;
   inset: 0;
@@ -152,6 +170,7 @@ button {
   height: 100%;
 }
 
+/* Rejilla decorativa superpuesta al canvas */
 .grid-overlay {
   position: absolute;
   inset: 0;
@@ -161,6 +180,7 @@ button {
     linear-gradient(90deg, rgba(56, 225, 255, 0.035) 1px, transparent 1px) 0 0 / 40px 100%;
 }
 
+/* Etiquetas técnicas situadas en las esquinas del campo */
 .corner-label {
   position: absolute;
   color: rgba(56, 225, 255, 0.55);
@@ -169,11 +189,13 @@ button {
   pointer-events: none;
 }
 
+/* Posición de la etiqueta superior izquierda */
 .top-left {
   top: 12px;
   left: 14px;
 }
 
+/* Posición de la etiqueta inferior derecha */
 .bottom-right {
   right: 14px;
   bottom: 12px;
@@ -182,6 +204,7 @@ button {
 /* ==========================================================================================================
    [4] Panel de telemetría y controles
    ========================================================================================================== */
+/* Panel lateral de telemetría con scroll propio */
 .panel {
   display: flex;
   flex-direction: column;
@@ -193,6 +216,7 @@ button {
   background: linear-gradient(145deg, rgba(11, 17, 32, 0.92), rgba(5, 7, 13, 0.8));
 }
 
+/* Etiqueta de sección reutilizada en todo el panel */
 .section-label {
   margin-bottom: 12px;
   color: var(--dim);
@@ -209,6 +233,7 @@ button {
   border-bottom: 1px solid rgba(22, 48, 74, 0.8);
 }
 
+/* Valor de puntuación en tamaño destacado */
 .score-card strong {
   display: block;
   color: var(--cyan);
@@ -218,6 +243,7 @@ button {
   text-shadow: 0 0 14px rgba(56, 225, 255, 0.3);
 }
 
+/* Fila de lectura con etiqueta a la izquierda y valor a la derecha */
 .row {
   display: flex;
   justify-content: space-between;
@@ -238,6 +264,7 @@ button {
   text-align: right;
 }
 
+/* Fila de instrucción de teclado */
 .control-row {
   display: flex;
   align-items: center;
@@ -248,6 +275,7 @@ button {
   letter-spacing: 0.8px;
 }
 
+/* Tecla individual estilizada como pulsador arcade */
 kbd {
   min-width: 27px;
   padding: 4px 6px;
@@ -264,6 +292,7 @@ kbd {
   margin-left: 4px;
 }
 
+/* Botón de reinicio con borde y fondo cian translúcido */
 .btn {
   width: 100%;
   padding: 11px 12px;
@@ -290,6 +319,7 @@ kbd {
   outline-offset: 3px;
 }
 
+/* Registro de eventos con altura limitada y scroll interno */
 .log {
   display: flex;
   flex-direction: column;
@@ -301,21 +331,25 @@ kbd {
   line-height: 1.5;
 }
 
+/* Mensajes de advertencia en ámbar */
 .log .warn {
   color: var(--amber);
 }
 
+/* Mensajes correctos en verde */
 .log .ok {
   color: var(--green);
 }
 
+/* Mensajes de error en rojo */
 .log .danger {
   color: var(--red);
 }
 
 /* ==========================================================================================================
-   [5] HUD inferior, animaciones y adaptación responsive
+   [5] HUD inferior y animaciones
    ========================================================================================================== */
+/* HUD inferior con información de armamento y reloj */
 .hud-bot {
   min-height: 38px;
   display: flex;
@@ -329,28 +363,37 @@ kbd {
   letter-spacing: 0.8px;
 }
 
+/* Valor destacado del armamento */
 .hud-bot b {
   color: var(--cyan);
   font-weight: 400;
 }
 
+/* Aviso parpadeante de pilotaje manual */
 .blink {
   color: var(--amber);
   animation: blink 1.8s steps(2, start) infinite;
 }
 
+/* Ciclo de opacidad para iconos y puntos de estado */
 @keyframes pulse {
   50% {
     opacity: 0.55;
   }
 }
 
+/* Parpadeo de elementos de estado */
 @keyframes blink {
   to {
     visibility: hidden;
   }
 }
 
+/* ==========================================================================================================
+   [6] Diseño responsive
+   ========================================================================================================== */
+
+/* En tablet el panel lateral pasa debajo del campo en cuadrícula de dos columnas */
 @media (max-width: 900px) {
   .stage {
     grid-template-columns: minmax(0, 1fr);
@@ -374,6 +417,7 @@ kbd {
   }
 }
 
+/* En móvil el panel queda en una columna y se reducen tipografías y rellenos */
 @media (max-width: 560px) {
   .hud-top {
     padding: 12px 14px;

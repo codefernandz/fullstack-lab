@@ -67,6 +67,7 @@ class Bullet {
     this.dead = false;
   }
 
+  // Avanza el proyectil, lo envuelve en los bordes y lo marca como muerto al agotarse
   update(dt) {
     this.x = wrap(this.x + this.vx * dt, W);
     this.y = wrap(this.y + this.vy * dt, H);
@@ -74,6 +75,7 @@ class Bullet {
     if (this.ttl <= 0) this.dead = true;
   }
 
+  // Dibuja el proyectil como un pequeño punto blanco
   draw() {
     ctx.fillStyle = '#fff';
     ctx.beginPath();
@@ -113,6 +115,7 @@ class Asteroid {
     }
   }
 
+  // Mueve el asteroide con envoltura en los bordes y actualiza su rotación
   update(dt) {
     this.x = wrap(this.x + this.vx * dt, W);
     this.y = wrap(this.y + this.vy * dt, H);
@@ -125,6 +128,7 @@ class Asteroid {
     return [new Asteroid(this.x, this.y, this.size - 1), new Asteroid(this.x, this.y, this.size - 1)];
   }
 
+  // Dibuja la silueta irregular del asteroide con su rotación actual
   draw() {
     ctx.save();
     ctx.translate(this.x, this.y);
@@ -160,6 +164,7 @@ class Ship {
     this.dead = false;
   }
 
+  // Aplica rotación, propulsión, arrastre e inercia; mantiene la nave dentro del campo
   update(dt) {
     if (this.dead) return;
     if (this.invincible > 0) this.invincible -= dt;
@@ -184,6 +189,7 @@ class Ship {
     this.y = wrap(this.y + this.vy * dt, H);
   }
 
+  // Devuelve un proyectil nuevo si el enfriamiento lo permite
   tryShoot() {
     // Limita la cadencia y origina el proyectil delante de la nave
     if (this.shootCooldown > 0 || this.dead) return [];
@@ -194,6 +200,7 @@ class Ship {
     return [new Bullet(ox, oy, this.angle)];
   }
 
+  // Dibuja la nave, su llama de propulsión y el parpadeo de invencibilidad
   draw() {
     if (this.dead) return;
     // Parpadeo durante invencibilidad de reaparición
@@ -243,6 +250,7 @@ class Particle {
     this.dead = false;
   }
 
+  // Desplaza la partícula y reduce su tiempo de vida restante
   update(dt) {
     this.x += this.vx * dt;
     this.y += this.vy * dt;
@@ -250,6 +258,7 @@ class Particle {
     if (this.ttl <= 0) this.dead = true;
   }
 
+  // Dibuja la estela de la partícula con opacidad proporcional a su vida
   draw() {
     const alpha = this.ttl / this.life;
     ctx.strokeStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
@@ -308,6 +317,7 @@ function nextLevel() {
   logLine(`Sector despejado. Iniciando nivel ${level}.`, 'ok');
 }
 
+// Genera una explosión de partículas en las coordenadas indicadas
 function explode(x, y, count = 8) {
   for (let i = 0; i < count; i++) particles.push(new Particle(x, y));
 }
@@ -399,6 +409,7 @@ function update(dt) {
 // ==========================================================================================================
 
 // Pantalla de texto centrada usada para comunicar el fin de la partida
+// Dibuja el mensaje superpuesto de fin de partida
 function drawOverlay(title, sub) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fff';
