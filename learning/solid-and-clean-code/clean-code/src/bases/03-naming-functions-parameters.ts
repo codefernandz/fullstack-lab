@@ -94,3 +94,41 @@ function createActor(fullName: string, _birthdate: Date) {
   console.log('Crear actor');
   return true;
 }
+
+// ================================================================================
+// 3.6 Refactoriza la función para que su nombre y parámetros expresen claramente
+// su propósito, y simplifica su lógica manteniendo el mismo comportamiento.
+// ================================================================================
+// obtiene el monto de pago según el estado del empleado
+const getPayAmount = ({ isDead = false, isSeparated = true, isRetired = false }) => {
+  let result;
+  if (isDead) {
+    result = 1500;
+  } else {
+    if (isSeparated) {
+      result = 2500;
+    } else {
+      if (isRetired) {
+        result = 3000;
+      } else {
+        result = 4000;
+      }
+    }
+  }
+
+  return result;
+};
+
+// TODO: renombra la función y sus parámetros si hace falta, y simplifica la lógica.
+interface PayAmountParams {
+  isDead?: boolean;
+  isSeparated?: boolean;
+  isRetired?: boolean;
+}
+
+function _getPayAmount({ isDead = false, isSeparated = true, isRetired = false }: PayAmountParams): number {
+  if (isDead) return 1500;
+  if (isSeparated) return 2500;
+  if (isRetired) return 3000;
+  return 4000;
+}
