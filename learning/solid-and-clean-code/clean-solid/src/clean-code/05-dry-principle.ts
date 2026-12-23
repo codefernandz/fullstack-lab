@@ -35,8 +35,6 @@ function validateSize(value: Size, key: string): void {
 // Tipo de función validadora reutilizable
 type Validator = (value: unknown, key: string) => void;
 
-// TODO: tipa `validators` como Record<'string' | 'number', ...> para detectar tipos no soportados en compilación.
-// TODO: evalúa si `validators` debe ser un Map para evitar colisiones con propiedades del prototipo.
 /**
  * Mapa de validadores por tipo de dato.
  * Centraliza la lógica de validación para evitar repetirla (DRY):
