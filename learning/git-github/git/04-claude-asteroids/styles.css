@@ -1,0 +1,459 @@
+/* ==========================================================================================================
+   Asteroids — interfaz HUD arcade
+   ==========================================================================================================
+   [1] Tema global y reset
+   [2] HUD superior y estado de la partida
+   [3] Campo de juego y superposiciones
+   [4] Panel de telemetría y controles
+   [5] HUD inferior y animaciones
+   [6] Diseño responsive
+   [N] Nota técnica: estos estilos presentan la interfaz; la lógica del juego vive en game.js.
+   ========================================================================================================== */
+
+/* ==========================================================================================================
+   [1] Tema global y reset
+   ========================================================================================================== */
+/* Paleta del HUD, colores de estado y fuente monoespaciada */
+:root {
+  color-scheme: dark;
+  --bg: #05070d;
+  --panel: #0b1120;
+  --line: #16304a;
+  --cyan: #38e1ff;
+  --green: #2bff88;
+  --red: #ff3b4e;
+  --amber: #ffb547;
+  --dim: #6b8299;
+  --text: #cfe6ff;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+/* Reset universal: sin márgenes ni paddings por defecto y box-sizing consistente */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo espacial con degradado radial y distribución en columna */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(1200px 600px at 70% -10%, #0d1b33 0%, transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+/* Los botones heredan la tipografía del documento */
+button {
+  font: inherit;
+}
+
+/* Líneas horizontales fijas que simulan la pantalla de una máquina arcade */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.16) 3px);
+  mix-blend-mode: multiply;
+}
+
+/* ==========================================================================================================
+   [2] HUD superior y estado
+   ========================================================================================================== */
+/* HUD superior con degradado oscuro y borde inferior */
+.hud-top {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.9), rgba(5, 7, 13, 0.6));
+}
+
+/* Bloque de marca: símbolo y textos */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Símbolo de la marca con resplandor y animación de pulso */
+.logo {
+  color: var(--cyan);
+  font-size: 34px;
+  filter: drop-shadow(0 0 8px var(--cyan));
+  animation: pulse 2s infinite;
+}
+
+/* Título principal del HUD con resplandor cian */
+.hud-top h1 {
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(56, 225, 255, 0.4);
+}
+
+/* Subtítulo técnico en mayúsculas y tamaño reducido */
+.hud-top p {
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+
+/* Indicador de estado de la partida en la esquina derecha */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* Punto luminoso que pulsa según el estado */
+.status .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  animation: pulse 1.2s infinite;
+}
+
+/* Estado de advertencia durante la reconstrucción de la nave */
+.status.warn {
+  color: var(--amber);
+}
+
+/* Estado de peligro en game over */
+.status.danger {
+  color: var(--red);
+}
+
+/* ==========================================================================================================
+   [3] Campo de juego y superposiciones
+   ========================================================================================================== */
+/* Distribución principal: campo de juego y panel lateral */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  min-height: 0;
+}
+
+/* Marco del campo de juego con proporción 4:3 y borde técnico */
+.game-wrap {
+  position: relative;
+  width: min(100%, 1000px);
+  aspect-ratio: 4 / 3;
+  align-self: center;
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow:
+    0 0 35px rgba(0, 0, 0, 0.45),
+    inset 0 0 30px rgba(56, 225, 255, 0.03);
+}
+
+/* El canvas ocupa todo el marco y se escala manteniendo la proporción */
+#canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Rejilla decorativa superpuesta al canvas */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(56, 225, 255, 0.035) 1px, transparent 1px) 0 0 / 100% 40px,
+    linear-gradient(90deg, rgba(56, 225, 255, 0.035) 1px, transparent 1px) 0 0 / 40px 100%;
+}
+
+/* Etiquetas técnicas situadas en las esquinas del campo */
+.corner-label {
+  position: absolute;
+  color: rgba(56, 225, 255, 0.55);
+  font-size: 9px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* Posición de la etiqueta superior izquierda */
+.top-left {
+  top: 12px;
+  left: 14px;
+}
+
+/* Posición de la etiqueta inferior derecha */
+.bottom-right {
+  right: 14px;
+  bottom: 12px;
+}
+
+/* ==========================================================================================================
+   [4] Panel de telemetría y controles
+   ========================================================================================================== */
+/* Panel lateral de telemetría con scroll propio */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(11, 17, 32, 0.92), rgba(5, 7, 13, 0.8));
+}
+
+/* Etiqueta de sección reutilizada en todo el panel */
+.section-label {
+  margin-bottom: 12px;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+}
+
+.score-card,
+.readout,
+.legend,
+.event-section {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(22, 48, 74, 0.8);
+}
+
+/* Valor de puntuación en tamaño destacado */
+.score-card strong {
+  display: block;
+  color: var(--cyan);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgba(56, 225, 255, 0.3);
+}
+
+/* Fila de lectura con etiqueta a la izquierda y valor a la derecha */
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(22, 48, 74, 0.38);
+  font-size: 11px;
+}
+
+.row span {
+  color: var(--dim);
+  letter-spacing: 0.7px;
+}
+
+.row b {
+  color: #fff;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Fila de instrucción de teclado */
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+/* Tecla individual estilizada como pulsador arcade */
+kbd {
+  min-width: 27px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(56, 225, 255, 0.05);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: center;
+}
+
+.control-row span {
+  margin-left: 4px;
+}
+
+/* Botón de reinicio con borde y fondo cian translúcido */
+.btn {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(56, 225, 255, 0.4);
+  border-radius: 3px;
+  background: rgba(56, 225, 255, 0.08);
+  color: var(--cyan);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--cyan);
+  background: rgba(56, 225, 255, 0.16);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Registro de eventos con altura limitada y scroll interno */
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 150px;
+  overflow-y: auto;
+  color: var(--dim);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Mensajes de advertencia en ámbar */
+.log .warn {
+  color: var(--amber);
+}
+
+/* Mensajes correctos en verde */
+.log .ok {
+  color: var(--green);
+}
+
+/* Mensajes de error en rojo */
+.log .danger {
+  color: var(--red);
+}
+
+/* ==========================================================================================================
+   [5] HUD inferior y animaciones
+   ========================================================================================================== */
+/* HUD inferior con información de armamento y reloj */
+.hud-bot {
+  min-height: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+/* Valor destacado del armamento */
+.hud-bot b {
+  color: var(--cyan);
+  font-weight: 400;
+}
+
+/* Aviso parpadeante de pilotaje manual */
+.blink {
+  color: var(--amber);
+  animation: blink 1.8s steps(2, start) infinite;
+}
+
+/* Ciclo de opacidad para iconos y puntos de estado */
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Parpadeo de elementos de estado */
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================================================
+   [6] Diseño responsive
+   ========================================================================================================== */
+
+/* En tablet el panel lateral pasa debajo del campo en cuadrícula de dos columnas */
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-wrap {
+    width: min(100%, 800px);
+    justify-self: center;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .controls {
+    align-self: center;
+  }
+}
+
+/* En móvil el panel queda en una columna y se reducen tipografías y rellenos */
+@media (max-width: 560px) {
+  .hud-top {
+    padding: 12px 14px;
+  }
+
+  .hud-top h1 {
+    font-size: 17px;
+  }
+
+  .hud-top p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .status {
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .stage {
+    align-content: start;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .hud-bot {
+    padding: 8px 14px;
+    font-size: 8px;
+  }
+
+  .hud-bot .blink {
+    display: none;
+  }
+}

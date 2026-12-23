@@ -1,0 +1,127 @@
+<!-- ==========================================================================================================
+     Asteroids — HUD arcade para el juego de navegación espacial
+     ==========================================================================================================
+     [1] Cabecera del documento y tema visual
+     [2] HUD superior: identidad y estado de la partida
+     [3] Escenario principal: canvas y rejilla
+     [4] Panel lateral: telemetría y controles
+     [5] HUD inferior: ayuda de teclado y reloj
+     [6] Carga de la lógica del juego
+     [N] Nota técnica: el marcado define la interfaz; la lógica del juego vive en game.js.
+     ========================================================================================================== -->
+
+<!doctype html>
+<html lang="es">
+  <!-- ==========================================================================================================
+     [1] Cabecera del documento y tema visual
+     ========================================================================================================== -->
+  <head>
+    <!-- Codificación UTF-8 y viewport para el diseño responsive -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Color de interfaz del navegador en dispositivos móviles -->
+    <meta name="theme-color" content="#05070d" />
+    <!-- Título de la pestaña -->
+    <title>ASTEROIDS // Sistema de navegación</title>
+    <!-- Icono SVG de la pestaña -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- Hoja de estilos del HUD arcade -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Capa CRT decorativa superpuesta a toda la interfaz -->
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- ==========================================================================================================
+     [2] HUD superior: identidad y estado de la partida
+     ========================================================================================================== -->
+    <header class="hud-top">
+      <!-- Marca, símbolo y subtítulo del juego -->
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✦</span>
+        <div>
+          <h1>ASTEROIDS</h1>
+          <p>SISTEMA DE NAVEGACIÓN // SECTOR 04</p>
+        </div>
+      </div>
+      <!-- Estado de la partida; cambia de clase y texto desde game.js -->
+      <div class="status live" id="status" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">NAVE EN VUELO</span>
+      </div>
+    </header>
+
+    <!-- ==========================================================================================================
+     [3] Escenario principal: canvas y rejilla
+     ========================================================================================================== -->
+    <main class="stage">
+      <!-- Campo de juego con canvas 800×600 y capas decorativas superpuestas -->
+      <section class="game-wrap" aria-label="Campo de juego">
+        <!-- Canvas donde game.js dibuja nave, asteroides, proyectiles y partículas -->
+        <canvas id="canvas" width="800" height="600" aria-label="Juego Asteroids">
+          Tu navegador no admite el elemento canvas.
+        </canvas>
+        <!-- Rejilla decorativa que no intercepta eventos del puntero -->
+        <div class="grid-overlay" aria-hidden="true"></div>
+        <!-- Etiquetas de esquina del marco del campo -->
+        <div class="corner-label top-left" aria-hidden="true">CAMPO // 800 × 600</div>
+        <div class="corner-label bottom-right" aria-hidden="true">SECTOR ACTIVO</div>
+      </section>
+
+      <!-- ==========================================================================================================
+     [4] Panel lateral: telemetría y controles
+     ========================================================================================================== -->
+      <aside class="panel" aria-label="Telemetría del juego">
+        <!-- Puntuación actual en tiempo real -->
+        <section class="score-card" aria-label="Puntuación actual">
+          <p class="section-label">PUNTUACIÓN</p>
+          <strong id="score">000000</strong>
+        </section>
+
+        <!-- Lecturas de nivel, asteroides restantes y vidas -->
+        <section class="readout" aria-label="Estado de la misión">
+          <h2 class="section-label">LECTURAS DE VUELO</h2>
+          <div class="row"><span>NIVEL</span><b id="level">01</b></div>
+          <div class="row"><span>ASTEROIDES</span><b id="remaining">04</b></div>
+          <div class="row"><span>VIDAS</span><b id="lives">3</b></div>
+        </section>
+
+        <!-- Leyenda de controles de teclado -->
+        <section class="legend">
+          <h2 class="section-label">CONTROLES</h2>
+          <div class="control-row"><kbd>←</kbd><kbd>→</kbd><span>GIRAR NAVE</span></div>
+          <div class="control-row"><kbd>↑</kbd><span>PROPULSOR</span></div>
+          <div class="control-row"><kbd>ESPACIO</kbd><span>DISPARAR</span></div>
+        </section>
+
+        <!-- Botón que reinicia la partida desde cero -->
+        <div class="controls">
+          <button id="restartBtn" class="btn primary" type="button">↻ REINICIAR PARTIDA</button>
+        </div>
+
+        <!-- Registro de eventos; game.js añade líneas con hora y estado -->
+        <section class="event-section" aria-label="Registro de eventos">
+          <h2 class="section-label">REGISTRO DE EVENTOS</h2>
+          <div class="log" id="log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ==========================================================================================================
+     [5] HUD inferior: ayuda de teclado y reloj
+     ========================================================================================================== -->
+    <footer class="hud-bot">
+      <!-- Recordatorio de armamento, aviso parpadeante y reloj actualizado por game.js -->
+      <span>ARMAMENTO: <b>PROYECTILES</b></span>
+      <span class="blink">// PILOTAJE MANUAL</span>
+      <span id="clockNow">--:--:--</span>
+    </footer>
+
+    <!-- ==========================================================================================================
+     [6] Carga de la lógica del juego
+     ========================================================================================================== -->
+    <!-- game.js inicializa la partida y arranca el bucle de animación -->
+    <script src="game.js"></script>
+  </body>
+</html>

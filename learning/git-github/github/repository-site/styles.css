@@ -1,0 +1,1117 @@
+/* ==========================================================================================================
+   Estilos del Sitio Repositorio — tablero oscuro de operaciones de la Legión del Mal
+   ========================================================================================================== */
+/* [1] Variables de tema y fuentes
+   [2] Reset global y estilos base
+   [3] Cabecera y navegación
+   [4] Presentación principal y tarjeta de amenaza
+   [5] Ticker de avisos
+   [6] Secciones generales y encabezados
+   [7] Consejo de villanos: tarjetas y retratos
+   [8] Planes en curso y filtros
+   [9] Protocolo interno y terminal
+   [10] Pie de página
+   [11] Superposición de alarma
+   [12] Animaciones y diseño responsive
+   [N] Nota técnica: Archivo puro de estilos; no incluye console.log ni lógica. Los selectores van en inglés y los comentarios en español. */
+/* ========================================================================================================== */
+
+/* ==========================================================================================================
+   [1] Variables de tema y fuentes
+   ========================================================================================================== */
+
+/* Fuentes externas: display para titulares, sans para cuerpo y mono para etiquetas */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap');
+
+/* Paleta principal, fuentes y borde base reutilizados en todo el tablero */
+:root {
+  --ink: #0b0d0c;
+  --paper: #e9eadf;
+  --muted: #a5aa9e;
+  --acid: #c7ff22;
+  --danger: #ff4e39;
+  --blue: #52b6ff;
+  --border: rgba(233, 234, 223, 0.18);
+  --display-font: 'Archivo Black', sans-serif;
+  --body-font: 'Work Sans', sans-serif;
+  --mono-font: 'IBM Plex Mono', monospace;
+}
+
+/* ==========================================================================================================
+   [2] Reset global y estilos base
+   ========================================================================================================== */
+
+/* Reset universal: tamaño consistente y base limpia */
+* {
+  box-sizing: border-box;
+}
+
+/* Desplazamiento suave para los enlaces internos */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fondo carbón con rejilla técnica sutil y tipografía base */
+body {
+  margin: 0;
+  color: var(--paper);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px), var(--ink);
+  background-size: 34px 34px;
+  font-family: var(--body-font);
+}
+
+/* Capa fija de ruido que da textura al fondo sin bloquear eventos */
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  content: '';
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+a,
+/* Los botones heredan la tipografía y el color del documento */
+button {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+/* Código en línea resaltado con el color de acento y fuente monoespaciada */
+code {
+  color: var(--acid);
+  font-family: var(--mono-font);
+}
+
+/* ==========================================================================================================
+   [3] Cabecera y navegación
+   ========================================================================================================== */
+/* Cabecera fija con desenfoque y distribución en tres columnas */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 74px;
+  padding: 0 4vw;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 13, 12, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+/* Marca del sitio con icono y nombre */
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+  color: var(--paper);
+  font-family: var(--display-font);
+  font-size: 0.88rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Icono cuadrado de la marca con recorte poligonal */
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--ink);
+  background: var(--acid);
+  clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+  font-family: var(--mono-font);
+  font-weight: 600;
+}
+
+/* Navegación principal con enlaces espaciados */
+nav {
+  display: flex;
+  gap: 34px;
+}
+
+/* Enlace de navegación con subrayado animado */
+nav a {
+  position: relative;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 2px;
+  content: '';
+  background: var(--acid);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Estado del sistema alineado a la derecha */
+.system-status {
+  justify-self: end;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Punto de estado con animación de pulso */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--acid);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--acid);
+  animation: pulse 1.8s infinite;
+}
+
+/* ==========================================================================================================
+   [4] Presentación principal y tarjeta de amenaza
+   ========================================================================================================== */
+/* Portada en dos columnas: mensaje principal y tarjeta de amenaza */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+  gap: clamp(40px, 8vw, 120px);
+  align-items: center;
+  min-height: calc(100vh - 74px);
+  padding: 8vw 7vw;
+  overflow: hidden;
+}
+
+/* Columna izquierda con animación de entrada */
+.hero__content {
+  max-width: 920px;
+  animation: reveal 700ms both;
+}
+
+/* Etiqueta técnica superior en monoespaciada */
+.eyebrow {
+  margin: 0 0 20px;
+  color: var(--acid);
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display-font);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Titular principal de gran tamaño con interletrado negativo */
+h1 {
+  margin-bottom: 28px;
+  font-size: clamp(3.4rem, 7vw, 7.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+/* Segunda línea del titular dibujada solo con contorno */
+h1 em {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--paper);
+  font-style: normal;
+}
+
+/* Texto introductorio de la portada */
+.hero__copy {
+  max-width: 670px;
+  margin-bottom: 34px;
+  color: #c1c5bb;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.7;
+}
+
+/* Fila de botones de acción */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Botón base con tipografía monoespaciada y transición */
+.button {
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  font-family: var(--mono-font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
+}
+
+a.button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+/* Variante primaria con fondo de acento */
+.button--primary {
+  color: var(--ink);
+  background: var(--acid);
+  border-color: var(--acid);
+}
+
+/* Variante secundaria transparente con borde */
+.button--secondary {
+  color: var(--paper);
+  background: transparent;
+}
+
+.button--secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Tarjeta de progreso de conquista con sombra desplazada */
+.threat-card {
+  position: relative;
+  max-width: 430px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: rgba(21, 24, 22, 0.82);
+  box-shadow: 20px 20px 0 rgba(199, 255, 34, 0.06);
+  animation: reveal 700ms 180ms both;
+}
+
+/* Escuadra decorativa en la esquina superior derecha */
+.threat-card::before {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 40%;
+  height: 34%;
+  border-top: 2px solid var(--acid);
+  border-right: 2px solid var(--acid);
+  content: '';
+}
+
+/* Cabecera de la tarjeta: etiqueta y porcentaje */
+.threat-card__header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+}
+
+/* Contenedor de la composición orbital */
+.world-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 12px 0;
+}
+
+/* Planeta SVG central con sombra azulada */
+.planet {
+  width: 46%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 28px rgba(82, 182, 255, 0.14));
+}
+
+.planet__ocean {
+  fill: #182724;
+  stroke: #73847b;
+  stroke-width: 2;
+}
+
+/* Continentes del planeta en color de acento */
+.planet__land {
+  fill: var(--acid);
+  opacity: 0.72;
+}
+
+.planet__shine {
+  fill: none;
+  stroke: rgba(233, 234, 223, 0.55);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+/* Órbita discontinua decorativa */
+.orbit {
+  position: absolute;
+  border: 1px dashed rgba(199, 255, 34, 0.32);
+  border-radius: 50%;
+}
+
+/* Órbita exterior */
+.orbit--outer {
+  inset: 7%;
+}
+
+/* Órbita interior con tono azulado */
+.orbit--inner {
+  inset: 18%;
+  border-color: rgba(82, 182, 255, 0.25);
+}
+
+/* Satélite animado que gira alrededor del planeta */
+.satellite {
+  position: absolute;
+  top: 10%;
+  left: 46%;
+  width: 56px;
+  height: 32px;
+  transform-origin: 50% 500%;
+  animation: satellite 8s linear infinite;
+}
+
+.satellite svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px rgba(199, 255, 34, 0.28));
+}
+
+.satellite__panel {
+  fill: #1a2826;
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+.satellite__grid {
+  fill: none;
+  stroke: rgba(82, 182, 255, 0.65);
+  stroke-width: 1;
+}
+
+.satellite__body {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.satellite__lens {
+  fill: var(--acid);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* Barra de progreso de conquista */
+.progress-track {
+  height: 5px;
+  margin: 18px 0;
+  overflow: hidden;
+  background: #30352f;
+}
+
+/* Relleno de la barra; su ancho lo actualiza script.js */
+.progress-track span {
+  display: block;
+  width: 37%;
+  height: 100%;
+  background: var(--acid);
+  transition: width 500ms ease;
+}
+
+/* Mensaje de fase actual bajo la barra de progreso */
+.threat-card > p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================================================
+   [5] Ticker de avisos
+   ========================================================================================================== */
+/* Cinta inclinada de avisos con fondo de acento */
+.ticker {
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--acid);
+  border-block: 1px solid var(--ink);
+  transform: rotate(-1deg) scale(1.01);
+}
+
+/* Pista de mensajes animada en bucle */
+.ticker div {
+  display: flex;
+  gap: 80px;
+  width: max-content;
+  padding: 12px 0;
+  font-family: var(--mono-font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: ticker 24s linear infinite;
+}
+
+/* Sección estándar con espaciado vertical y margen de anclaje */
+.section {
+  padding: 110px 7vw;
+  scroll-margin-top: 70px;
+}
+
+/* ==========================================================================================================
+   [6] Secciones generales y encabezados
+   ========================================================================================================== */
+/* Cabecera de sección con título y texto a la derecha */
+.section-heading {
+  display: flex;
+  gap: 40px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 52px;
+}
+
+.section-heading h2,
+.protocol-copy h2 {
+  max-width: 800px;
+  margin-bottom: 0;
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.section-heading > p {
+  max-width: 390px;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Cuadrícula de cuatro villanos con bordes compartidos */
+.villain-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+/* Tarjeta de villano con borde, relleno oscuro y transición */
+.villain-card {
+  position: relative;
+  min-height: 420px;
+  padding: 28px;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 20, 18, 0.8);
+  transition:
+    transform 220ms ease,
+    background 220ms ease;
+}
+
+/* Elevación e iluminación de la tarjeta al pasar el cursor */
+.villain-card:hover {
+  z-index: 2;
+  background: #20251f;
+  transform: translateY(-10px);
+}
+
+/* Número de orden del villano */
+.villain-card__number {
+  color: #555c53;
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+}
+
+/* Círculo con el retrato SVG del villano */
+.villain-card__icon {
+  display: grid;
+  place-items: center;
+  width: 106px;
+  height: 106px;
+  margin: 42px 0 34px;
+  color: var(--ink);
+  background: var(--card-accent);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+  transition: transform 250ms ease;
+}
+
+.villain-card__icon svg {
+  width: 88%;
+  height: 88%;
+  overflow: visible;
+}
+
+/* Relleno oscuro de los retratos SVG */
+.portrait-fill {
+  fill: #111411;
+}
+
+/* Detalles claros de los retratos */
+.portrait-ink {
+  fill: var(--paper);
+}
+
+.portrait-line {
+  fill: none;
+  stroke: #111411;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.portrait-node {
+  fill: var(--paper);
+  stroke: #111411;
+  stroke-width: 1.5;
+}
+
+.villain-card:hover .villain-card__icon {
+  transform: rotate(8deg) scale(1.08);
+}
+
+.villain-card--lex {
+  --card-accent: var(--acid);
+}
+
+.villain-card--magneto {
+  --card-accent: var(--danger);
+}
+
+.villain-card--mystique {
+  --card-accent: var(--blue);
+}
+
+.villain-card--brainiac {
+  --card-accent: #d4d0c4;
+}
+
+/* Universo y rol del villano en color de acento */
+.villain-card__universe {
+  margin-bottom: 10px;
+  color: var(--card-accent);
+  font-family: var(--mono-font);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================================================
+   [7] Consejo de villanos: tarjetas y retratos
+   ========================================================================================================== */
+
+/* Nombre del villano */
+.villain-card h3 {
+  margin-bottom: 16px;
+  font-size: 1.65rem;
+}
+
+.villain-card > p:not(.villain-card__universe) {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Etiqueta inferior con misiones completadas */
+.tag {
+  position: absolute;
+  right: 28px;
+  bottom: 26px;
+  left: 28px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================================================
+   [8] Planes en curso y filtros
+   ========================================================================================================== */
+/* Sección clara de planes en curso */
+.plans-section {
+  background: #e3e4d9;
+  color: var(--ink);
+}
+
+.plans-section .eyebrow {
+  color: #557000;
+}
+
+.plans-section .section-heading > p {
+  color: #555a51;
+}
+
+/* Fila de botones de filtro */
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+/* Botón de filtro individual */
+.filter {
+  padding: 9px 14px;
+  color: #555a51;
+  background: transparent;
+  border: 1px solid #b4b7ab;
+  font-family: var(--mono-font);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filter:hover,
+.filter.is-active {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Lista de misiones con línea superior */
+.mission-list {
+  border-top: 2px solid var(--ink);
+}
+
+/* Fila de misión en cuadrícula: código, cuerpo y líder */
+.mission {
+  display: grid;
+  grid-template-columns: 100px 1fr 180px;
+  gap: 30px;
+  align-items: center;
+  padding: 34px 10px;
+  border-bottom: 1px solid #adafa6;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.mission.is-hidden {
+  display: none;
+}
+
+/* Código de misión en tipografía display */
+.mission__code {
+  font-family: var(--display-font);
+  font-size: 1.7rem;
+  line-height: 0.88;
+}
+
+/* Metadatos de estado y prioridad */
+.mission__meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #62665e;
+  font-family: var(--mono-font);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+/* Etiqueta base de estado de la misión */
+.status {
+  padding: 5px 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Estado activo con fondo de acento */
+.status--active {
+  background: var(--acid);
+}
+
+/* Estado en planificación con fondo ámbar */
+.status--planning {
+  background: #ffc744;
+}
+
+/* Título de la misión */
+.mission h3 {
+  margin-bottom: 8px;
+  font-size: clamp(1.35rem, 2.4vw, 2.15rem);
+}
+
+/* Descripción de la misión */
+.mission__body > p {
+  max-width: 750px;
+  margin-bottom: 0;
+  color: #555a51;
+  line-height: 1.55;
+}
+
+/* Líder asignado a la misión */
+.mission__lead {
+  color: #686d64;
+  font-family: var(--mono-font);
+  font-size: 0.65rem;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* Nombre destacado del líder */
+.mission__lead strong {
+  color: var(--ink);
+}
+
+/* ==========================================================================================================
+   [9] Protocolo interno y terminal
+   ========================================================================================================== */
+/* Sección de protocolo en dos columnas */
+.protocol-section {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: clamp(50px, 9vw, 130px);
+  align-items: center;
+}
+
+/* Lista numerada de reglas del protocolo */
+.protocol-copy ol {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fila de regla con número y texto */
+.protocol-copy li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  color: #c5c9be;
+}
+
+.protocol-copy li span {
+  color: var(--acid);
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+}
+
+/* Terminal decorativa inclinada con sombra */
+.terminal {
+  border: 1px solid #3c423a;
+  background: #080a09;
+  box-shadow: 22px 22px 0 rgba(199, 255, 34, 0.07);
+  transform: rotate(1.5deg);
+}
+
+/* Barra superior de la terminal */
+.terminal__bar {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 15px;
+  background: #252a25;
+}
+
+.terminal__bar span {
+  width: 10px;
+  height: 10px;
+  background: #687067;
+  border-radius: 50%;
+}
+
+.terminal__bar span:first-child {
+  background: var(--danger);
+}
+
+.terminal__bar span:nth-child(2) {
+  background: #ffc744;
+}
+
+.terminal__bar span:nth-child(3) {
+  background: var(--acid);
+}
+
+.terminal__bar p {
+  margin: 0 0 0 8px;
+  color: #8b9288;
+  font-family: var(--mono-font);
+  font-size: 0.65rem;
+}
+
+/* Cuerpo de la terminal con texto monoespaciado */
+.terminal__body {
+  min-height: 330px;
+  padding: 30px;
+  color: #b8bdb4;
+  font-family: var(--mono-font);
+  font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+  line-height: 1.7;
+}
+
+.terminal__body p {
+  margin-bottom: 5px;
+}
+
+.prompt,
+.terminal__success {
+  color: var(--acid);
+}
+
+/* Mensajes de alerta en rojo */
+.terminal__danger {
+  color: var(--danger);
+}
+
+/* Cursor parpadeante de la terminal */
+.terminal__cursor {
+  animation: blink 800ms steps(1) infinite;
+}
+
+/* ==========================================================================================================
+   [10] Pie de página
+   ========================================================================================================== */
+/* Pie de página con autoría y aviso */
+footer {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  padding: 28px 4vw;
+  color: #747a71;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono-font);
+  font-size: 0.62rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ==========================================================================================================
+   [11] Superposición de alarma
+   ========================================================================================================== */
+/* Superposición roja de alarma oculta por defecto */
+.alarm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  visibility: hidden;
+  background: rgba(255, 30, 15, 0.9);
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+}
+
+/* Estado visible de la alarma */
+.alarm-overlay.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Contenido centrado de la alarma */
+.alarm-overlay > div {
+  max-width: 680px;
+  color: var(--paper);
+  text-align: center;
+}
+
+.alarm-overlay p {
+  font-family: var(--mono-font);
+  letter-spacing: 0.18em;
+}
+
+/* Titular gigante de la alerta */
+.alarm-overlay strong {
+  display: block;
+  margin-bottom: 35px;
+  font-family: var(--display-font);
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  line-height: 0.95;
+}
+
+/* Botón para cerrar la alarma */
+.alarm-overlay button {
+  padding: 14px 20px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Animación de entrada usada por la portada y la tarjeta */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* Pulso suave del indicador de estado */
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Giro continuo del satélite */
+@keyframes satellite {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Desplazamiento infinito de la cinta de avisos */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Parpadeo del cursor de la terminal */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================================================
+   [12] Animaciones y diseño responsive
+   ========================================================================================================== */
+/* Por debajo de 1000 px se oculta la navegación y las secciones pasan a una columna */
+@media (max-width: 1000px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .site-header nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .threat-card {
+    width: min(100%, 500px);
+  }
+
+  .villain-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .protocol-section {
+    grid-template-columns: 1fr;
+  }
+
+  .terminal {
+    width: min(100%, 680px);
+  }
+}
+
+/* En móvil se compactan la portada, las tarjetas y el pie de página */
+@media (max-width: 680px) {
+  .site-header {
+    min-height: 64px;
+  }
+
+  .system-status {
+    font-size: 0;
+  }
+
+  .system-status .status-dot {
+    margin: 0;
+  }
+
+  .hero,
+  .section {
+    padding: 80px 22px;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+
+  h1 em {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .filters {
+    margin-top: 28px;
+  }
+
+  .villain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .villain-card {
+    min-height: 390px;
+  }
+
+  .mission {
+    grid-template-columns: 60px 1fr;
+    gap: 18px;
+  }
+
+  .mission__lead {
+    display: none;
+  }
+
+  footer {
+    display: block;
+  }
+
+  footer p + p {
+    margin-top: 10px;
+  }
+}
+
+/* Se desactivan animaciones y desplazamiento suave si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

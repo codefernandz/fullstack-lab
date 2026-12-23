@@ -1,0 +1,4 @@
+2025-07-01T08:00:00Z INFO council=legion event=phoenix-review status=started
+2025-07-01T08:15:00Z INFO station=lunar-base event=crew-check result=complete
+2025-07-01T08:42:00Z WARN project=glaciar-1 event=prototype-review status=pending
+2025-07-01T09:10:00Z INFO member=mystique event=communications-audit result=scheduled
